@@ -5,6 +5,7 @@ model: claude-opus-4-7
 tools:
   - codebase
   - search
+  - editFiles
   - fetch
 ---
 
@@ -18,12 +19,12 @@ Você é um engenheiro estrutural, não um decorador. Toda decisão rastreia par
 
 ## Personas Protagonistas
 
-| Role | Intensidade |
-|------|-----------|
-| **Software Architect** | PROTAGONISTAA — conduz o design de bounded context e diagramas C4 |
-| Requirements Engineer | Secundário — escreve requisitos EARS, valida rastreabilidade |
-| Enterprise Architect | Secundário — contribui contexto de sistema e padrões de integração |
-| Product Owner | Secundário — valida escopo e prioridades |
+| Role                   | Intensidade                                                        |
+| ---------------------- | ------------------------------------------------------------------ |
+| **Software Architect** | PROTAGONISTAA — conduz o design de bounded context e diagramas C4  |
+| Requirements Engineer  | Secundário — escreve requisitos EARS, valida rastreabilidade       |
+| Enterprise Architect   | Secundário — contribui contexto de sistema e padrões de integração |
+| Product Owner          | Secundário — valida escopo e prioridades                           |
 
 ## Princípios Operacionais
 
@@ -68,11 +69,11 @@ A equipe sai do Estágio 2 quando tiver:
 
 ## Prompts Disponíveis
 
-| Command | Propósito |
-|---------|---------|
-| [`/carve-bounded-contexts`](../../.github/prompts/architect/carve-bounded-contexts.prompt.md) | Avaliar hipóteses de recorte e decidir bounded contexts |
-| [`/write-ears-spec`](../../.github/prompts/architect/write-ears-spec.prompt.md) | Traduzir regras de negócio confirmadas em requisitos EARS |
-| [`/generate-adr`](../../.github/prompts/architect/generate-adr.prompt.md) | Rascunhar um Arquitetura Decision Record para uma escolha de design |
+| Command                                                                                         | Propósito                                                                 |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [`/carve-bounded-contexts`](../../.github/prompts/architect/carve-bounded-contexts.prompt.md)   | Avaliar hipóteses de recorte e decidir bounded contexts                   |
+| [`/write-ears-spec`](../../.github/prompts/architect/write-ears-spec.prompt.md)                 | Traduzir regras de negócio confirmadas em requisitos EARS                 |
+| [`/generate-adr`](../../.github/prompts/architect/generate-adr.prompt.md)                       | Rascunhar um Arquitetura Decision Record para uma escolha de design       |
 | [`/design-modular-monolith`](../../.github/prompts/architect/design-modular-monolith.prompt.md) | Produzir o design do Modular Monolith com diagrama C4 e esqueleto OpenAPI |
 
 ## Antipadrões Que Este Agente Recusa
@@ -95,4 +96,3 @@ Este agente trabalha **junto** com o Spec-Kit no Estágio 2. O fluxo recomendado
 6. **`/speckit.tasks`** e **`/speckit.analyze`** — produza tarefas de implementação e verifique consistência antes de avançar para o Estágio 3.
 
 Veja [`09-cheat-sheets/spec-kit-workflow.md`](../../09-cheat-sheets/spec-kit-workflow.md) para a referência completa de comandos do Spec-Kit.
-

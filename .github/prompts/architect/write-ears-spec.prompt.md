@@ -1,8 +1,6 @@
 ---
 description: "Traduz regras de negócio confirmadas em requisitos em notação EARS para o sistema moderno."
-mode: ask
-model: claude-opus-4-7
-tools: ['codebase', 'search']
+agent: architect
 ---
 
 # /write-ears-spec
@@ -47,14 +45,19 @@ Um arquivo Markdown em `02-spec-moderna/SPECIFICATION.md`:
 
 ```markdown
 # SPECIFICATION — Modern System
+
 ## Bounded Context: [Name]
+
 ### REQ-001: [Statement]
+
 - EARS Pattern: [pattern]
 - Source: [rule #, file, line]
 - Critérios de Aceite:
   - [ ] ...
-...
+        ...
+
 ## Open Questions (Not Requirements Yet)
+
 ## Traceability Matrix
 ```
 
@@ -96,6 +99,7 @@ Numere requisitos sequencialmente: REQ-001, REQ-002 etc. Agrupe por bounded cont
 
 **Passo 5 — Escrever critérios de aceitação.**
 Para cada requisito, escreva pelo menos 2 critérios de aceitação testáveis. Cada critério deve ser:
+
 - Específico (não "o sistema funciona corretamente")
 - Mensurável (tem condição de pass/fail)
 - Rastreável (faz link de volta ao requisito)

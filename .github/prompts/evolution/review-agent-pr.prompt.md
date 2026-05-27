@@ -1,8 +1,6 @@
 ---
 description: "Revisa um PR gerado pelo Copilot Agent na nuvem, com atenção explícita a failure modes típicos de IA."
-mode: ask
-model: claude-sonnet-4-6
-tools: ['codebase', 'search', 'githubRepo', 'fetch']
+agent: evolution
 ---
 
 # /review-agent-pr
@@ -47,14 +45,23 @@ Um documento de revisão em `04-evolucao/reviews/<pr-number>.md`:
 
 ```markdown
 # Revisão de PR: #[number] — [título]
+
 ## Verificação dos Critérios de Aceitação
+
 | Critério | Status | Evidência |
+
 ## Scan de Failure Modes de IA
+
 | Verificação | Resultado | Detalhes |
+
 ## Achados Classificados
+
 ### Correção Obrigatória Antes do Merge
+
 ### Correção Recomendada Antes do Merge
+
 ### Pode Corrigir em Follow-Up
+
 ## Recomendação
 ```
 
@@ -79,6 +86,7 @@ Recupere o diff do PR. Liste todo arquivo alterado, adicionado ou excluído. Com
 
 **Passo 3 — Verificar critérios de aceitação.**
 Para cada critério de aceitação na issue original:
+
 - **Pass**: O PR implementa claramente este critério. Cite o código específico.
 - **Fail**: O PR não implementa este critério. Anote o que está faltando.
 - **Partial**: Alguns aspectos estão implementados, mas não todos. Detalhe a lacuna.
@@ -103,6 +111,7 @@ Ordene todos os findings em três categorias:
 
 **Passo 6 — Escrever recomendação.**
 Com base nos findings:
+
 - **Merge**: Nenhum item must-fix. Opcionalmente, anote itens should-fix para a equipe tratar.
 - **Merge with fixes**: Itens must-fix existem, mas são pequenos. Liste as correções específicas necessárias.
 - **Reject**: Problemas fundamentais (abordagem errada, funcionalidade central ausente, vulnerabilidade de segurança). Explique por quê e sugira próximos passos.

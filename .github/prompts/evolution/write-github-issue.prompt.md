@@ -1,8 +1,6 @@
 ---
 description: "Escreve uma GitHub issue de alta qualidade pronta para ser assumida pelo Copilot Agent na nuvem."
-mode: ask
-model: claude-haiku-4-5
-tools: ['codebase', 'search', 'githubRepo']
+agent: evolution
 ---
 
 # /write-github-issue
@@ -47,12 +45,19 @@ Um arquivo de rascunho em `04-evolucao/issues/<slug>.md`:
 
 ```markdown
 # Issue: [Título]
+
 ## Contexto
+
 ## Critérios de Aceite
+
 ## Arquivos Provavelmente Afetados
+
 ## Abordagem de Testes
+
 ## Fora de Escopo
+
 ## Labels
+
 ## Requisitos Relacionados
 ```
 
@@ -71,6 +76,7 @@ Você é o `@evolution-agent`. A equipe quer delegar trabalho ao Copilot Agent p
 
 **Passo 1 — Entender o pedido.**
 Pergunte à equipe:
+
 1. O que vocês querem que seja feito? (1-2 frases)
 2. Qual bounded context isso afeta?
 3. Isto implementa um `REQ-NNN` existente ou novo comportamento?
@@ -81,6 +87,7 @@ Descreva por que este trabalho é necessário. Referencie o estado atual da code
 
 **Passo 3 — Escrever Critérios de Aceite.**
 Escreva 3-5 critérios específicos e testáveis. Use notação EARS quando apropriado:
+
 - "Quando [evento], o sistema deverá [comportamento]"
 - "O sistema deverá [comportamento sempre verdadeiro]"
 
@@ -88,12 +95,14 @@ Cada critério deve ser verificável por teste ou checagem manual.
 
 **Passo 4 — Listar Arquivos Afetados.**
 Com base no input da equipe e em uma busca na codebase, liste:
+
 - Arquivos a modificar (com paths relativos)
 - Arquivos a criar (com paths sugeridos seguindo a estrutura de packages)
 - Arquivos a referenciar, mas não modificar (por exemplo, a spec OpenAPI, interfaces existentes)
 
 **Passo 5 — Definir Abordagem de Testes.**
 Descreva quais testes o Copilot Agent deve escrever:
+
 - Unit tests para novos métodos de service
 - Integration tests para novos endpoints
 - Testes existentes que talvez precisem de atualização
@@ -102,6 +111,7 @@ Se o bounded context já tiver padrões de teste, referencie-os para que o Copil
 
 **Passo 6 — Marcar Out of Scope.**
 Declare explicitamente o que esta issue NÃO cobre. Isso evita scope creep no PR gerado por IA. Exemplos:
+
 - "Não altera o schema do banco de dados"
 - "Não modifica o fluxo de autenticação"
 - "Mudanças de frontend são rastreadas em uma issue separada"

@@ -1,8 +1,6 @@
 ---
 description: "Encerra o Estágio 4 com uma retrospectiva da equipe sobre a experiência com agentes no dia."
-mode: ask
-model: claude-haiku-4-5
-tools: ['codebase', 'search']
+agent: evolution
 ---
 
 # /final-experience-report
@@ -45,17 +43,26 @@ Um arquivo Markdown em `04-evolucao/agent-experience-report.md`:
 
 ```markdown
 # Relatório de Experiência com Agentes — [Nome da Equipe]
+
 ## Metadata
+
 - Equipe: [nome]
 - Date: 2026-04-28
 - Estágios concluídos: [1-4]
 - Agentes usados: [lista]
+
 ## Reflections
+
 ### 1. Agente Mais Útil
+
 ### 2. Failure Mode Mais Surpreendente
+
 ### 3. O Que Você Mudaria
+
 ### 4. Nível de Confiança em Produção
+
 ### 5. Uma Coisa para Levar de Volta
+
 ## Notas Brutas (opcional)
 ```
 

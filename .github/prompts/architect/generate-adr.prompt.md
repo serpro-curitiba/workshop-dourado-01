@@ -1,8 +1,6 @@
 ---
 description: "Rascunha um Arquitetura Decision Record para uma escolha específica de design que a equipe está fazendo."
-mode: ask
-model: claude-opus-4-7
-tools: ['codebase', 'search']
+agent: architect
 ---
 
 # /generate-adr
@@ -47,6 +45,7 @@ Um arquivo Markdown em `02-spec-moderna/ADRs/adr-NNN-<slug>.md`:
 
 ```markdown
 # ADR-NNN: [Title]
+
 - Status: Accepted
 - Date: 2026-04-28
 - Context: ...
@@ -77,6 +76,7 @@ Você é o `@architect-agent`. A equipe precisa documentar uma decisão arquitet
 
 **Passo 1 — Clarificar a decisão.**
 Peça à equipe que declare:
+
 1. Sobre o que é a decisão? (1 frase)
 2. Por que ela precisa ser tomada agora? (contexto)
 3. Quais opções estão na mesa? (mínimo 2)
@@ -85,12 +85,14 @@ Se a equipe fornecer apenas 1 opção, pergunte: "Quais alternativas vocês cons
 
 **Passo 2 — Coletar contexto.**
 Pesquise os artefatos da equipe em busca de contexto relevante:
+
 - Verifique `02-spec-moderna/SPECIFICATION.md` para requisitos que restringem esta decisão
 - Verifique `02-spec-moderna/bounded-contexts.md` para fronteiras de módulo que afetam a escolha
 - Verifique `01-arqueologia/discovery-report.md` para padrões legados que informam os trade-offs
 
 **Passo 3 — Analisar cada opção.**
 Para cada opção, escreva:
+
 - **Description**: O que esta opção significa na prática (1-2 frases)
 - **Pros**: Benefícios específicos ao contexto da equipe (não vantagens genéricas)
 - **Cons**: Desvantagens específicas ao contexto da equipe
@@ -104,6 +106,7 @@ Não sugira um padrão. Deixe a equipe pesar os trade-offs.
 
 **Passo 5 — Documentar a decisão.**
 Escreva o ADR no formato MADR:
+
 - **Title**: ADR-NNN: [Decision Title]
 - **Status**: Accepted
 - **Date**: Today's date
