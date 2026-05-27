@@ -61,7 +61,7 @@ Estas instruções complementares são ativadas automaticamente pelo padrão de 
 |---|---|
 | [`instructions/frontend-spec.instructions.md`](instructions/frontend-spec.instructions.md) | `**/app/**`, `**/components/**`, `**/*.tsx`, `**/*.ts` |
 | [`instructions/modular-monolith.instructions.md`](instructions/modular-monolith.instructions.md) | `**/src/main/java/**`, `**/pom.xml`, `**/build.gradle*` |
-| [`instructions/natural-adabas.instructions.md`](instructions/natural-adabas.instructions.md) | `**/*.nat`, `**/*.cpy`, `**/*.ddm`, `**/01-arqueologia/legado-sifap/**` |
+| [`instructions/natural-adabas.instructions.md`](instructions/natural-adabas.instructions.md) | `**/*.NSN`, `**/*.nsn`, `**/*.nat`, `**/*.cpy`, `**/*.ddm`, `**/01-arqueologia/legado-sifap/**` |
 
 ## Modos do Copilot
 
