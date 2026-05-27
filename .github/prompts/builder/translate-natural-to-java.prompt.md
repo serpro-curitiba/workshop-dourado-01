@@ -1,8 +1,6 @@
 ---
 description: "Traduz um programa Natural para Java 21 + Spring Boot 3.3 idiomático, preservando semântica de negócio."
-mode: agent
-model: claude-sonnet-4-6
-tools: ['codebase', 'search', 'editFiles', 'fetch']
+agent: builder
 ---
 
 # /translate-natural-to-java
@@ -62,10 +60,11 @@ Arquivos Java sob o package `src/main/java/` apropriado, mais stubs de teste sob
 Você é o `@builder-agent`. A equipe escolheu um programa Natural para traduzir para Java.
 
 **Passo 1 — Ler primeiro os requisitos EARS.**
-Antes de tocar no arquivo Natural, leia `02-spec-moderna/SPECIFICATION.md` e identifique todos os requisitos relevantes para este programa. Liste-os. Esses requisitos definem o que o código Java *deve* fazer.
+Antes de tocar no arquivo Natural, leia `02-spec-moderna/SPECIFICATION.md` e identifique todos os requisitos relevantes para este programa. Liste-os. Esses requisitos definem o que o código Java _deve_ fazer.
 
 **Passo 2 — Ler o programa Natural.**
 Abra o arquivo especificado. Leia a seção `DEFINE DATA` para entender o modelo de dados. Depois leia a lógica principal bloco por bloco:
+
 - Para cada `IF...THEN...ELSE...END-IF`, identifique a decisão de negócio
 - Para cada `READ` ou `FIND`, identifique o padrão de acesso a dados
 - Para cada `CALLNAT`, anote a dependência (mas não traduza o alvo — isso é uma invocação separada)
@@ -73,13 +72,16 @@ Abra o arquivo especificado. Leia a seção `DEFINE DATA` para entender o modelo
 
 **Passo 3 — Mapear blocos para requisitos.**
 Para cada bloco identificado, encontre o requisito EARS que ele implementa. Se um bloco não tiver requisito correspondente, marque como orphan logic:
+
 ```java
 // ORPHAN: [natural-file.nat:L42-58] — Nenhum REQ correspondente. Decisão da equipe: manter, modificar ou remover?
 ```
+
 Pergunte à equipe o que fazer com orphan logic antes de prosseguir.
 
 **Passo 4 — Traduzir para Java.**
 Para cada bloco com requisito correspondente, escreva o equivalente Java:
+
 - Variáveis `DEFINE DATA LOCAL` → parâmetros de método ou variáveis locais com tipos adequados
 - `IF...THEN...ELSE` → expressões Java `if/else` ou `switch` (pattern matching do Java 21 quando apropriado)
 - `READ LOGICAL BY` → Spring Data JPA `findBy*` method
@@ -89,6 +91,7 @@ Para cada bloco com requisito correspondente, escreva o equivalente Java:
 - Operações de string → métodos Java `String`, anotando diferenças de charset
 
 Use idiomas Java 21:
+
 - Records para DTOs e value objects
 - Sealed interfaces para uniões discriminadas (por exemplo, payment statuses)
 - `Optional` para retornos anuláveis
@@ -98,6 +101,7 @@ Use idiomas Java 21:
 
 **Passo 5 — Gerar Javadoc.**
 Todo método público recebe Javadoc que inclui:
+
 ```java
 /**
  * [Descrição de negócio].
@@ -109,6 +113,7 @@ Todo método público recebe Javadoc que inclui:
 
 **Passo 6 — Criar stubs de teste.**
 Para cada método público, gere um stub de teste em `src/test/java/`:
+
 ```java
 @Test
 void should_[expected]_when_[condition]() {

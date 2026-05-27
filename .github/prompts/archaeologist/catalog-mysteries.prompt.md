@@ -1,8 +1,6 @@
 ---
 description: "Cataloga perguntas sem resposta encontradas durante a arqueologia — coisas que precisam de uma pessoa para resolver."
-mode: ask
-model: claude-opus-4-7
-tools: ['codebase', 'search']
+agent: archaeologist
 ---
 
 # /catalog-mysteries
@@ -45,9 +43,13 @@ Um arquivo Markdown em `01-arqueologia/mysteries-found.md`:
 
 ```markdown
 # Catálogo de Mistérios — Estágio 1
+
 ## Resumo
+
 Total de mistérios: N | Bloqueadores: N | Investigação necessária: N | Estacionados: N
+
 ## Mistérios
+
 | ID | Descrição | Fonte | Classificação | Severidade | Ação sugerida |
 ```
 
@@ -68,6 +70,7 @@ Você é o `@archaeologist-agent`. A equipe vem explorando a codebase legada e a
 
 **Passo 1 — Escanear marcadores de mistério.**
 Pesquise todos os arquivos sob `01-arqueologia/` por:
+
 - Marcadores `<!-- mystery:` (o formato padrão de outros prompts archaeologist)
 - Linhas contendo "unclear", "unknown", "investigate", "TODO", "FIXME", "não claro", "desconhecido" ou "investigar"
 - Células de tabela marcadas com classificação "Mystery" ou "Mistério"
@@ -90,6 +93,7 @@ Para cada mistério, determine o caminho de resolução:
 
 **Passo 5 — Determinar severidade.**
 Atribua severidade com base na classificação:
+
 - `blocks-stage-2` → **Critical** — resolver antes de sair do Estágio 1
 - `needs-investigation` → **High** — investigar dentro do Estágio 1 se o tempo permitir
 - `needs-facilitator` → **Medium** — perguntar no próximo check-in com facilitador
@@ -97,6 +101,7 @@ Atribua severidade com base na classificação:
 
 **Passo 6 — Sugerir caminhos de investigação.**
 Para cada mistério "needs-investigation", pesquise pistas na codebase:
+
 - Se o mistério envolver uma variável, procure onde essa variável é atribuída ou usada em outros lugares
 - Se o mistério envolver um alvo CALLNAT, procure o programa-alvo
 - Se o mistério envolver um magic number, procure esse número em todos os arquivos

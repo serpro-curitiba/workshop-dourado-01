@@ -1,8 +1,6 @@
 ---
 description: "Produz um design de alto nível para o Modular Monolith com base nos bounded contexts e na spec EARS."
-mode: ask
-model: claude-opus-4-7
-tools: ['codebase', 'search']
+agent: architect
 ---
 
 # /design-modular-monolith
@@ -45,16 +43,23 @@ Depois que os bounded contexts forem decididos e a spec EARS estiver escrita. No
 ## Formato de Saída
 
 Dois arquivos:
+
 1. `02-spec-moderna/modular-monolith-design.md` — documento de design com diagrama Mermaid
 2. `02-spec-moderna/openapi.yaml` — OpenAPI 3.0 skeleton
 
 ```markdown
 # Design do Modular Monolith
+
 ## Estrutura de Packages
+
 ## Interfaces de Módulo
+
 ## Comunicação Cross-Context
+
 ## Diagrama C4 Component (Mermaid)
+
 ## Resumo de Endpoints
+
 ## ADRs Relacionados
 ```
 
@@ -90,11 +95,13 @@ Somente `api/` e interfaces explicitamente exportadas são públicas. Todo o res
 
 **Passo 2 — Definir interfaces de módulo.**
 Para cada bounded context, defina a interface pública — o que outros contextos podem chamar:
+
 - Liste cada assinatura de método com tipos de parâmetros e tipos de retorno
 - Use Java records para DTOs que cruzam fronteiras de contexto
 - Use `Optional` para retornos anuláveis
 
 Apresente dois padrões e deixe a equipe escolher:
+
 1. **Direct interface**: Context A chama diretamente a interface de service do Context B (mais simples, acoplamento mais forte)
 2. **Domain events**: Context A publica um evento, Context B assina (acoplamento mais fraco, mais complexidade)
 
@@ -102,6 +109,7 @@ Documente a escolha da equipe.
 
 **Passo 3 — Mapear requisitos para endpoints.**
 Leia `02-spec-moderna/SPECIFICATION.md`. Para cada requisito que implique uma operação user-facing ou API-facing, defina um endpoint REST:
+
 - HTTP method (GET, POST, PUT, DELETE)
 - Path (seguindo convenções RESTful)
 - Resumo (1 linha)
@@ -113,6 +121,7 @@ Agrupe endpoints por bounded context.
 
 **Passo 4 — Desenhar o diagrama C4 component.**
 Crie um diagrama Mermaid no nível C4 Component (Level 3) mostrando:
+
 - Cada bounded context como um container
 - Componentes-chave dentro de cada container (controllers, services, repositories)
 - Relacionamentos entre containers (com setas rotuladas)
@@ -122,6 +131,7 @@ Use a paleta de cores do kit: fill `#0f172a`, stroke `#334155`, text `#e2e8f0`.
 
 **Passo 5 — Gerar esqueleto OpenAPI.**
 Escreva um arquivo YAML OpenAPI 3.0 com:
+
 - Seção Info (title, version, description)
 - Paths para cada endpoint identificado no Passo 3
 - Schemas request/response como referências (detalhes de schema podem ser preenchidos no Estágio 3)

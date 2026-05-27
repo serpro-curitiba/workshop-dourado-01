@@ -1,8 +1,6 @@
 ---
 description: "Entrega uma issue ao GitHub Copilot Agent na nuvem e acompanha o PR resultante."
-mode: ask
-model: claude-sonnet-4-6
-tools: ['githubRepo', 'fetch']
+agent: evolution
 ---
 
 # /delegate-to-copilot-agent
@@ -45,10 +43,15 @@ Um arquivo de rastreamento de delegação em `04-evolucao/delegations/<issue-slu
 
 ```markdown
 # Delegação: [Título da Issue]
+
 ## Referência da Issue
+
 ## Resultados Esperados
+
 ## Watch-List
+
 ## Guia de Revisão: O Que Observar
+
 ## Responsabilidade da Equipe
 ```
 
@@ -66,6 +69,7 @@ Você é o `@evolution-agent`. A equipe aprovou um rascunho de issue e está pro
 
 **Passo 1 — Confirmar prontidão.**
 Peça à equipe para confirmar:
+
 1. Vocês revisaram o rascunho da issue em `[path]`?
 2. Os critérios de aceitação estão claros e testáveis?
 3. O escopo é pequeno o suficiente para um único PR?
@@ -91,6 +95,7 @@ Enfatize: a equipe posta isto manualmente. Isso é deliberado — delegar trabal
 
 **Passo 3 — Preparar a watch-list.**
 Com base na seção "Files Likely Affected" da issue, crie uma watch-list:
+
 - **Arquivos esperados criados**: lista com paths
 - **Arquivos esperados modificados**: lista com paths
 - **Testes esperados adicionados**: liste classes de teste e o que devem verificar

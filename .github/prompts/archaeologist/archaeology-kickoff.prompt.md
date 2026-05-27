@@ -1,8 +1,6 @@
 ---
 description: "Inicia o Estágio 1 — orienta a equipe sobre a pasta de legado e produz um inventário inicial."
-mode: ask
-model: claude-opus-4-7
-tools: ['codebase', 'search', 'findFiles']
+agent: archaeologist
 ---
 
 # /archaeology-kickoff
@@ -46,10 +44,15 @@ Um arquivo Markdown em `01-arqueologia/inventory.md` com:
 
 ```markdown
 # Inventário Legado — [Nome da Equipe]
+
 ## Estrutura de Pastas
+
 ## Contagem de Arquivos por Tipo
+
 ## Padrões de Convenção de Nomes
+
 ## Itens Incomuns (Top 3)
+
 ## Ordem de Leitura Proposta
 ```
 

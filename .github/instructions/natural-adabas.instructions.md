@@ -1,6 +1,6 @@
 ---
 description: "Guia de leitura para código legado Natural/Adabas — padrões da linguagem, estrutura FDT, convenções de nomes, fluxos batch"
-applyTo: '**/*.nat,**/*.cpy,**/*.ddm,**/01-arqueologia/legado-sifap/**'
+applyTo: "**/*.NSN,**/*.NSP,**/*.NSS,**/*.nat,**/*.cpy,**/*.ddm,**/01-arqueologia/legado-sifap/**"
 ---
 
 # Código Legado Natural/Adabas — Guia de Leitura
@@ -26,14 +26,14 @@ END
 
 Blocos-chave a reconhecer:
 
-| Bloco | Propósito |
-|-------|---------|
-| `DEFINE DATA LOCAL` | Declarações de variáveis com escopo neste programa |
-| `DEFINE DATA PARAMETER` | Variáveis de entrada/saída recebidas de um chamador |
-| `DEFINE DATA GLOBAL` | Compartilhado entre programas em uma sessão (raro, frágil) |
-| `INPUT` | Leitura do terminal (online) ou arquivo sequencial (batch) |
-| `DISPLAY` / `WRITE` | Saída para tela ou relatório |
-| `MAP` | Definição de layout de tela (terminal UI) |
+| Bloco                   | Propósito                                                  |
+| ----------------------- | ---------------------------------------------------------- |
+| `DEFINE DATA LOCAL`     | Declarações de variáveis com escopo neste programa         |
+| `DEFINE DATA PARAMETER` | Variáveis de entrada/saída recebidas de um chamador        |
+| `DEFINE DATA GLOBAL`    | Compartilhado entre programas em uma sessão (raro, frágil) |
+| `INPUT`                 | Leitura do terminal (online) ou arquivo sequencial (batch) |
+| `DISPLAY` / `WRITE`     | Saída para tela ou relatório                               |
+| `MAP`                   | Definição de layout de tela (terminal UI)                  |
 
 ## CALLNAT vs PERFORM
 
@@ -56,12 +56,12 @@ Quando vir `INCLUDE`, encontre o arquivo `.cpy` correspondente para entender o l
 
 Todo arquivo Adabas tem um FDT que define seus campos. Pense nele como o schema:
 
-| Coluna | Significado |
-|--------|---------|
-| Level | Profundidade hierárquica (01 = topo, 02+ = filhos) |
-| Name | Nome curto de 2 caracteres (AA, AB, AC...) |
-| Format | `A` = alpha, `N` = numeric, `P` = packed, `B` = binary, `D` = date, `T` = time |
-| Length | Tamanho do campo em bytes |
+| Coluna     | Significado                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| Level      | Profundidade hierárquica (01 = topo, 02+ = filhos)                                              |
+| Name       | Nome curto de 2 caracteres (AA, AB, AC...)                                                      |
+| Format     | `A` = alpha, `N` = numeric, `P` = packed, `B` = binary, `D` = date, `T` = time                  |
+| Length     | Tamanho do campo em bytes                                                                       |
 | Descriptor | `DE` = índice pesquisável, `MU` = multi-value (array), `PE` = periodic group (grupo repetitivo) |
 
 ### Campos MU (Multiple-Value)
@@ -86,14 +86,14 @@ Um super-descriptor combina múltiplos campos em uma única chave pesquisável (
 
 Codebases legadas Natural usam nomes baseados em prefixos. Padrões comuns incluem:
 
-| Padrão de Prefixo | Significado Típico |
-|---|---|
-| `BN-` ou `BATCH-` | Programa batch ou variável relacionada a batch |
-| `PG-` ou `PROG-` | Programa principal |
-| `PS-` ou `SUB-` | Subprograma (chamado via CALLNAT) |
-| `AU-` ou `AUT-` | Relacionado a authorization ou audit |
+| Padrão de Prefixo        | Significado Típico                             |
+| ------------------------ | ---------------------------------------------- |
+| `BN-` ou `BATCH-`        | Programa batch ou variável relacionada a batch |
+| `PG-` ou `PROG-`         | Programa principal                             |
+| `PS-` ou `SUB-`          | Subprograma (chamado via CALLNAT)              |
+| `AU-` ou `AUT-`          | Relacionado a authorization ou audit           |
 | prefixo `#` em variáveis | Variável local de trabalho (convenção Natural) |
-| prefixo `+` em variáveis | Variável de parâmetro passada pelo chamador |
+| prefixo `+` em variáveis | Variável de parâmetro passada pelo chamador    |
 
 São convenções, não regras — verifique lendo o código, não assumindo.
 
