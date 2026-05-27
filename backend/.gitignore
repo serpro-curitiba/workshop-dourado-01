@@ -1,0 +1,25 @@
+# --- Java / Maven ---
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+.vscode/
+.mvn/wrapper/maven-wrapper.jar
+
+# --- Spring Boot ---
+*.log
+*.pid
+HELP.md
+
+# --- Local config (NUNCA commitar) ---
+application-local.yml
+application-local.properties
+.env
+.env.local
+
+# --- OS ---
+.DS_Store
+Thumbs.db

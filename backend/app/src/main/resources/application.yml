@@ -1,0 +1,59 @@
+# =============================================================
+# SIFAP 2.0 — application.yml (T-006: Flyway configurado)
+# Sem secrets. Use application-local.yml ou variáveis de ambiente.
+# =============================================================
+spring:
+  application:
+    name: sifap
+  datasource:
+    url: ${SIFAP_DB_URL:jdbc:postgresql://localhost:5432/sifap}
+    username: ${SIFAP_DB_USER:sifap}
+    password: ${SIFAP_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        format_sql: true
+  flyway:
+    enabled: true
+    # Aponta para backend/db/migration (T-006) — pasta na raiz do backend/
+    locations: filesystem:../db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    schemas: calculo
+    default-schema: calculo
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    br.gov.sifap: DEBUG
+    org.flywaydb: INFO

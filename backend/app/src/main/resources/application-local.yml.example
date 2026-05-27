@@ -1,0 +1,12 @@
+# Copie para `application-local.yml` (gitignored) e ajuste para sua máquina.
+# Nunca commitar o arquivo `application-local.yml`.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sifap
+    username: sifap
+    password: sifap_local   # combine com docker-compose.yml raiz
+
+# Variáveis equivalentes via shell (preferido em CI):
+#   SIFAP_DB_URL=jdbc:postgresql://localhost:5432/sifap
+#   SIFAP_DB_USER=sifap
+#   SIFAP_DB_PASSWORD=sifap_local
