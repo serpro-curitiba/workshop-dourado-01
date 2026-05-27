@@ -40,9 +40,6 @@
 | **MÉDIA** | Parece suspeito, mas pode ter explicação            |
 | **BAIXA** | Pode ser intencional, mas não conseguimos confirmar |
 
-Aqui está o conteúdo final. Substitua no arquivo mysteries-found.md desde o bloco `## Mistérios Catalogados` até o fim (mantendo cabeçalho e seções acima intactos):
-
-````markdown
 ## Mistérios Catalogados
 
 | ID      | Descrição                                                                          | Onde Encontrado                                       | Impacto Potencial                                                          | Confiança |
@@ -61,6 +58,16 @@ Aqui está o conteúdo final. Substitua no arquivo mysteries-found.md desde o bl
 | MYS-012 | Limite de 5 dependentes no código, mas PE group permite até 191                    | `CADDEPEND.NSN` vs `BENEFICIARIO.ddm`                 | Inconsistência schema × lógica — pode haver dados além do limite no Adabas | MÉDIA     |
 | MYS-013 | "Sistemas downstream dependem desta ordenação" (READ BY CPF)                       | `BATCHPGT.NSN` (comentário literal de 1999)           | Mudar ordem na modernização pode quebrar consumidores desconhecidos        | ALTA      |
 | MYS-014 | Dedupe no batch só compara CPFs adjacentes (`#CPF-ANT`)                            | `BATCHPGT.NSN`                                        | Duplicatas não-adjacentes geram pagamentos repetidos                       | MÉDIA     |
+| MYS-015 | Ausência total de `CALLNAT`/`INCLUDE` nos 15 programas — cada programa é uma ilha  | Toda a pasta `natural-programs/` (ver [`dependency-map.md`](dependency-map.md))                | Repositório legado pode estar incompleto **ou** o padrão real é ilhas comunicando-se exclusivamente via Adabas | ALTA      |
+| MYS-016 | `VALBENEF.NSN` e `VALDOCS.NSN` são órfãos; `CADBENEF`/`CADDEPEND` reimplementam validação como `PERFORM` interno | [`CADBENEF.NSN:112`](legado-sifap/natural-programs/CADBENEF.NSN#L112) vs `VALBENEF.NSN` órfão | Lógica de validação de CPF duplicada — risco de divergência silenciosa entre os dois implementadores | ALTA      |
+| MYS-017 | Cálculo de benefício muda em dezembro: 13º salário + abono de 15% sobre `#VLR-BENF` somados ao bruto | [`BATCHPGT.NSN:292`](legado-sifap/natural-programs/BATCHPGT.NSN#L292) (alteração 18/12/2009 por JOSE FERREIRA, `IF #MES = 12`) | Componente sazonal não aparece em nenhum documento; pago apenas no batch (não no online) — outra divergência online × batch | ALTA      |
+| MYS-018 | `CALCBENF` (online) grava pagamento sem verificar se já existe registro na competência — permite duplicidade silenciosa | [`CALCBENF.NSN:269-281`](legado-sifap/natural-programs/CALCBENF.NSN#L269) vs [`BATCHPGT.NSN:200-211`](legado-sifap/natural-programs/BATCHPGT.NSN#L200) | Operador pode disparar cálculo 2x e gerar pagamento duplicado; auditoria não detecta porque eventos `EX` são filtrados (MYS-007) | CRÍTICA   |
+| MYS-019 | `CALCBENF` (online) não verifica `STATUS-PROG`; pode pagar benefício de programa social suspenso ou encerrado | [`CALCBENF.NSN:163-172`](legado-sifap/natural-programs/CALCBENF.NSN#L163) vs [`BATCHPGT.NSN:226-229`](legado-sifap/natural-programs/BATCHPGT.NSN#L226) | Programa fora de vigência continua pagando via online; mais uma divergência online × batch | ALTA      |
+| MYS-020 | Comentário interno de CALCBENF declara fórmula de 13º como `BASE × FATOR-REG × (MESES_ATIVOS/12)` mas o código real é `BASE × FATOR-REG × FATOR-IDADE` | [`CALCBENF.NSN:230`](legado-sifap/natural-programs/CALCBENF.NSN#L230) | Documentação inline mente; manutenção futura confiou em comentário errado? | MÉDIA     |
+| MYS-021 | Triângulo do desconto: BATCHPGT/CALCBENF usam contribuição **3% flat**, CALCDSCT usa **progressiva 3-5-7-9%** com teto 30%. Quem manda? CALCDSCT é órfão (sem CALLNAT) | [`CALCDSCT.NSN:51-58`](legado-sifap/natural-programs/CALCDSCT.NSN#L51) vs [`BATCHPGT.NSN:306-312`](legado-sifap/natural-programs/BATCHPGT.NSN#L306) vs [`CALCBENF.NSN:CALC-DESCONTOS`](legado-sifap/natural-programs/CALCBENF.NSN#L331) | Ou CALCDSCT é dead code (paga-se menos descontos do que devido) ou é chamado por JCL externo (regra real diverge do que `.NSN` mostram). Bloqueia v1 do cálculo. | CRÍTICA   |
+| MYS-022 | Teto de 30% aplicado **dentro do loop** de descontos em CALCDSCT — ordem dos itens no PE group altera o líquido final | [`CALCDSCT.NSN:160-164`](legado-sifap/natural-programs/CALCDSCT.NSN#L160) | Beneficiários com mesmas dívidas mas ordem diferente recebem valores diferentes. Não determinístico. | ALTA      |
+| MYS-023 | Tipo `'C'` (contribuição) consta no comentário do PE group de descontos mas não tem case no `DECIDE` — itens 'C' são silenciosamente ignorados | [`CALCDSCT.NSN:22-23,118-167`](legado-sifap/natural-programs/CALCDSCT.NSN#L22) | Cadastros 'C' em produção (se existirem) viram fantasmas. Dead code OU branch faltando? | ALTA      |
+| MYS-024 | Pensão alimentícia ('P') sujeita a teto de 30% em CALCDSCT, mas pensão alimentícia é juridicamente impenhorável | [`CALCDSCT.NSN:130-138,160-164`](legado-sifap/natural-programs/CALCDSCT.NSN#L130) | Possível violação legal silenciosa. Validar com jurídico. | MÉDIA     |
 
 ## Detalhamento dos Mistérios
 
@@ -265,21 +272,51 @@ VALUE 'J'
 
 ## Resumo
 
-- Total de mistérios encontrados: **14** (cota mínima 5 superada)
-- Confiança alta: **8** (MYS-001, 002, 003, 004, 006, 007, 008, 013)
+Total de mistérios: **24** | Bloqueadores (blocks-stage-2): **7** | Investigação necessária: **12** | Facilitador: **4** | Estacionados: **1**
+
+- Confiança alta: **18** (MYS-001, 002, 003, 004, 006, 007, 008, 013, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024)
 - Confiança média: **6** (MYS-005, 009, 010, 011, 012, 014)
 - Confiança baixa: **0**
 - Easter eggs encontrados: **3 / 3**
+- Mistérios adicionados nesta rodada (`/extract-business-rules` em CALCDSCT, 27 mai 2026): MYS-021, MYS-022, MYS-023, MYS-024
+
+### Classificação por caminho de resolução
+
+> Mapeamento conforme `/catalog-mysteries`: **blocks-stage-2** (deve resolver antes do EARS) · **needs-investigation** (resposta provavelmente está na codebase) · **needs-facilitator** (requer especialista de domínio) · **parked** (fora de escopo do workshop). Severidade: Critical/High/Medium/Low.
+
+| ID      | Classificação        | Severidade | Caminho de investigação sugerido                                                                 |
+| ------- | -------------------- | ---------- | ------------------------------------------------------------------------------------------------ |
+| MYS-002 | blocks-stage-2       | Critical   | ADR obrigatória no Estágio 2 (BigDecimal `RoundingMode`); comparar fonte BATCHREL × CALCBENF     |
+| MYS-001 | blocks-stage-2       | Critical   | Decisão de escopo do PO: padronizar em CALCDSCT ou preservar divergência                          |
+| MYS-003 | blocks-stage-2       | Critical   | Confirmar com PO: API BCB SGS-433 como fonte oficial ou backlog `[GREENFIELD]`                    |
+| MYS-013 | blocks-stage-2       | Critical   | Grep por consumidores externos do dump batch — se nenhum, ordenação vira detalhe de implementação |
+| MYS-004 | needs-facilitator    | High       | Pergunta para mentor SERPRO: origem do fator 0.347215 (atuarial? conversão?)                      |
+| MYS-006 | needs-facilitator    | High       | Pergunta para PO: catálogo de quem habilita `COD-REGIAO=99`                                       |
+| MYS-008 | needs-facilitator    | High       | Pergunta para auditoria: qual processo depende do leak parcial?                                   |
+| MYS-015 | needs-investigation  | High       | Confirmar com mantenedor SERPRO se há programas Natural não copiados (subprogramas, copycodes)    |
+| MYS-016 | needs-investigation  | High       | Comparar `PERFORM VALIDA-CPF` em CADBENEF/CADDEPEND com `VALBENEF.NSN` linha-a-linha               |
+| MYS-007 | needs-investigation  | High       | Buscar consumidores do RELAUDIT (TCU? CGU?) e confirmar requisito LGPD                            |
+| MYS-005 | needs-investigation  | High       | Buscar fluxo de migração para benefício previdenciário (`STATUS='S'`)                              |
+| MYS-010 | needs-investigation  | Medium     | Cruzar com determinação judicial padrão; checar logs do clamp para 0                              |
+| MYS-011 | needs-investigation  | Medium     | Verificar nos testes legados se idade limite considera dia/mês                                    |
+| MYS-012 | needs-investigation  | Medium     | Rodar `HISTOGRAM` simulado no DDM para ver máximo real de dependentes                             |
+| MYS-014 | needs-investigation  | Medium     | Confirmar se input batch é pré-ordenado por CPF antes do read                                     |
+| MYS-017 | blocks-stage-2       | Critical   | Confirmar com PO se 13º/abono entra no escopo v1; comparar com cálculo individual (CALCBENF não aplica) |
+| MYS-018 | blocks-stage-2       | Critical   | Confirmar com PO/Auditoria se idempotência é requisito v1; checar se há controle externo (lock de tela?)        |
+| MYS-019 | needs-investigation  | High       | Confirmar com PO se programas suspensos podem ter pagamento manual via tela operacional                                  |
+| MYS-020 | parked               | Medium     | Limpeza de comentário; sem impacto em runtime mas afeta trabalho de quem ler o código na migração                |
+| MYS-021 | blocks-stage-2       | Critical   | Determinar fonte de verdade do desconto: rastrear JCL/menu Natural; sem isso não dá pra escrever REQ-LEG       |
+| MYS-022 | needs-investigation  | High       | Reproduzir cenário com ordem trocada de itens no PE; comparar com produção                                       |
+| MYS-023 | needs-investigation  | High       | Inspecionar massa de dados Adabas: existem itens com TIPO-DSCT='C' cadastrados? Quantos?                          |
+| MYS-024 | needs-facilitator    | Medium     | PO + jurídico decidem tratável/não tratável; ADR no Estágio 2                                                    |
+| MYS-009 | needs-facilitator    | Medium     | PO decide política única de mascaramento (ADR no Estágio 2)                                       |
 
 ### Prioridade para escalonamento ao PO/Estágio 2
 
-| Prioridade | Mistério                                                 | Ação no Estágio 2                                            |
-| ---------- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| 🔴 P0      | MYS-002 (arredondamento)                                 | ADR obrigatório antes de qualquer cálculo monetário em Java  |
-| 🔴 P0      | MYS-001 (divergência batch × online)                     | Decisão de escopo: padronizar em CALCDSCT no v1?             |
-| 🔴 P0      | MYS-003 (IPCA 2012)                                      | Fonte de IPCA externa (BCB API) ou backlog explícito         |
-| 🟠 P1      | MYS-004 (FATOR-K), MYS-006 (região 99), MYS-008 (CPF)    | Documentar como REQ-LEG ou marcar como `[GREENFIELD]`        |
-| 🟡 P2      | MYS-005, 007, 009, 010, 011, 012, 013, 014               | Cobrir em EARS com `source_legacy:` e nota explícita         |
-````
+| Prioridade | Mistério                                                                | Ação no Estágio 2                                            |
+| ---------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 🔴 P0      | MYS-001, 002, 003, 013, 017, 018, 021                                   | Resolver antes do `/speckit.specify` — viram ADR ou REQ-LEG    |
+| 🟠 P1      | MYS-004, 005, 006, 007, 008, 015, 016                                   | Documentar como REQ-LEG ou marcar como `[GREENFIELD]`        |
+| 🟡 P2      | MYS-009, 010, 011, 012, 014                                             | Cobrir em EARS com `source_legacy:` e nota explícita         |
 
 

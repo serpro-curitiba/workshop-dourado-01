@@ -1,0 +1,93 @@
+%% Mapa de dependências do legado SIFAP
+%% Escopo: 01-arqueologia/legado-sifap/natural-programs/ (15 .NSN) + adabas-ddms/ (4 .ddm)
+%% Gerado por: /map-dependencies (agente @archaeologist)
+%% Convenção: programas = retângulos; DDMs = cilindros [( )]; arestas rotuladas por operação Adabas.
+%% Observação: nenhuma aresta inter-program (CALLNAT/INCLUDE) foi encontrada.
+
+flowchart LR
+    classDef prog fill:#0f172a,stroke:#334155,color:#e2e8f0
+    classDef data fill:#1e293b,stroke:#475569,color:#e2e8f0
+
+    %% Programas
+    CONSBENF[CONSBENF.NSN]:::prog
+    VALELEG[VALELEG.NSN]:::prog
+    VALBENEF[VALBENEF.NSN]:::prog
+    VALDOCS[VALDOCS.NSN]:::prog
+    CADBENEF[CADBENEF.NSN]:::prog
+    CADDEPEND[CADDEPEND.NSN]:::prog
+    CADPROG[CADPROG.NSN]:::prog
+    CALCBENF[CALCBENF.NSN]:::prog
+    CALCDSCT[CALCDSCT.NSN]:::prog
+    CALCCORR[CALCCORR.NSN]:::prog
+    BATCHPGT[BATCHPGT.NSN]:::prog
+    BATCHCON[BATCHCON.NSN]:::prog
+    BATCHREL[BATCHREL.NSN]:::prog
+    RELPGT[RELPGT.NSN]:::prog
+    RELAUDIT[RELAUDIT.NSN]:::prog
+
+    %% DDMs
+    BEN[(BENEFICIARIO)]:::data
+    PAG[(PAGAMENTO)]:::data
+    PRG[(PROGRAMA-SOCIAL)]:::data
+    AUD[(AUDITORIA)]:::data
+
+    %% CONSBENF
+    CONSBENF -- FIND --> BEN
+    CONSBENF -- READ --> PAG
+
+    %% VALELEG
+    VALELEG -- FIND --> BEN
+    VALELEG -- FIND --> PRG
+
+    %% CADBENEF
+    CADBENEF -- FIND --> BEN
+    CADBENEF -- STORE --> BEN
+    CADBENEF -- UPDATE --> BEN
+
+    %% CADDEPEND
+    CADDEPEND -- FIND --> BEN
+    CADDEPEND -- UPDATE --> BEN
+
+    %% CADPROG
+    CADPROG -- FIND --> PRG
+    CADPROG -- STORE --> PRG
+
+    %% CALCBENF
+    CALCBENF -- FIND --> BEN
+    CALCBENF -- FIND --> PRG
+    CALCBENF -- STORE --> PAG
+
+    %% CALCDSCT
+    CALCDSCT -- FIND --> PAG
+    CALCDSCT -- FIND --> BEN
+    CALCDSCT -- UPDATE --> PAG
+
+    %% CALCCORR
+    CALCCORR -- READ --> PAG
+    CALCCORR -- UPDATE --> PAG
+
+    %% BATCHPGT
+    BATCHPGT -- READ --> PAG
+    BATCHPGT -- READ --> BEN
+    BATCHPGT -- FIND --> PAG
+    BATCHPGT -- FIND --> PRG
+    BATCHPGT -- STORE --> PAG
+
+    %% BATCHCON
+    BATCHCON -- READ --> AUD
+    BATCHCON -- FIND --> PAG
+    BATCHCON -- UPDATE --> PAG
+    BATCHCON -- STORE --> AUD
+
+    %% BATCHREL
+    BATCHREL -- READ --> PAG
+    BATCHREL -- FIND --> BEN
+
+    %% RELPGT
+    RELPGT -- READ --> PAG
+    RELPGT -- FIND --> BEN
+
+    %% RELAUDIT
+    RELAUDIT -- READ --> AUD
+
+    %% VALBENEF e VALDOCS: sem acesso a dados (validação algorítmica pura — nós isolados)
